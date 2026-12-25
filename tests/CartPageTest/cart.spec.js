@@ -14,6 +14,7 @@ test.describe("Cart Module @regression", () => {
       "Sauce Labs Bike Light",
     ]);
     expect(await inventoryPage.getCartCount()).toBe(2);
+    console.log("shahaji ko delete kar diya");
   });
 
   test("TC_CART_02: added items appear in the cart", async ({
