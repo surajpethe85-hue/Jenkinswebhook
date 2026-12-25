@@ -40,7 +40,7 @@ pipeline {
             steps {
                 deleteDir()
                 git branch: params.Branch,
-                    url: 'https://github.com/shahaji96/SauceDemo_Playwright_Framework.git'
+                    url: 'https://github.com/surajpethe85-hue/Jenkinswebhook.git'
             }
         }
 
@@ -103,7 +103,7 @@ pipeline {
                 } finally {
                     try {
                         emailext(
-                            to: 'shahaji315@gmail.com',
+                            to: 'surajpethe85@gmail.com',
                             subject: "Playwright ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                             mimeType: 'text/html',
                             body: """
