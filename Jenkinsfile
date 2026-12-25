@@ -4,13 +4,13 @@ pipeline {
     parameters {
         choice(
             name: 'Browser',
-            choices: ['All', 'chromium', 'Firefox', 'webKit'],
+            choices: ['chromium', 'All', 'Firefox', 'webKit'],
             description: 'Select the browser project to run'
         )
 
         choice(
             name: 'Suite',
-            choices: ['All', 'Smoke', 'Regression'],
+            choices: ['Smoke', 'All', 'Regression'],
             description: 'Select the test suite to run'
         )
 
@@ -54,19 +54,26 @@ pipeline {
         stage('Run Playwright Tests') {
             steps {
                 script {
+                    def isGitHubPush = !currentBuild.getBuildCauses('com.cloudbees.jenkins.GitHubPushCause').isEmpty()
+                    def selectedSuite = isGitHubPush ? 'Smoke' : params.Suite
+                    def selectedBrowser = isGitHubPush ? 'chromium' : params.Browser
                     def testArgs = []
 
+                    if (isGitHubPush) {
+                        echo 'GitHub push detected; running Smoke suite on Chromium.'
+                    }
+
                     // Select Test Suite
-                    if (params.Suite == 'Smoke') {
+                    if (selectedSuite == 'Smoke') {
                         testArgs.add('--grep @smoke')
                     } 
-                    else if (params.Suite == 'Regression') {
+                    else if (selectedSuite == 'Regression') {
                         testArgs.add('--grep @regression')
                     }
 
                     // Select Browser
-                    if (params.Browser != 'All') {
-                        testArgs.add("--project=${params.Browser.toLowerCase()}")
+                    if (selectedBrowser != 'All') {
+                        testArgs.add("--project=${selectedBrowser.toLowerCase()}")
                     }
 
                     // Set Headless Mode
